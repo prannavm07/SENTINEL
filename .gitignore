@@ -1,0 +1,45 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Local database
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Application logs
+logs/
+*.log
+
+# Secrets and environment variables
+.env
+.env.*
+.streamlit/secrets.toml
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# Unused development modules
+database/review_queries.py
+database/failure_queries.py
+database/observability_queries.py
+modules/human_intervention.py
+modules/failure_simulator.py
+modules/model_registry.py
+modules/operational_readiness.py
+modules/audit_governance.py
+
+# Temporary files
+*.tmp
+*.bak

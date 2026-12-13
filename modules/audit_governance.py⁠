@@ -1,0 +1,55 @@
+import pandas as pd
+import streamlit as st
+import plotly.express as px
+from components.ui import metric_card
+from database.governance_queries import get_audit_events,get_governance_controls
+
+
+def render():
+    st.title('Audit & Governance')
+    st.caption('Centralised operational evidence and demo governance indicators')
+    st.button('Refresh Governance')
+    controls=get_governance_controls()
+    values={x['control']:x['count'] for x in controls}
+    for col,(label,key) in zip(st.columns(4),[
+        ('Unaccepted Services','Unaccepted services'),('Expired Credentials','Expired credentials'),
+        ('Overdue Reviews','Overdue reviews'),('Critical Incidents','Critical incidents')]):
+        with col: metric_card(label,values[key],'#FBBF24' if values[key] else '#4ADE80')
+    control_tab,audit_tab=st.tabs(['Governance Controls','Central Audit History'])
+    with control_tab:
+        st.subheader('Control Indicators')
+        st.caption('Each count measures a different kind of exposure or outstanding work; these are not compliance scores.')
+        for item in controls:
+            with st.container(border=True):
+                a,b=st.columns([4,1])
+                with a:
+                    st.write(item['control'])
+                    st.caption(item['meaning'])
+                with b:
+                    if item['count']: st.warning(str(item['count']))
+                    else: st.success('0')
+        st.dataframe(pd.DataFrame(controls),hide_index=True,width='stretch')
+    with audit_tab:
+        days=st.selectbox('Audit reporting period',[7,30,90,365],index=1,format_func=lambda d:f'Last {d} days')
+        rows=get_audit_events(days)
+        if not rows: st.info('No audit events in this period.'); return
+        df=pd.DataFrame(rows)
+        a,b=st.columns(2)
+        with a: category=st.selectbox('Event category',['All']+sorted(df.category.unique()))
+        with b: service=st.selectbox('Service',['All']+sorted(df.service_name.unique()))
+        search=st.text_input('Search audit events',placeholder='Reference, actor, action or message')
+        if category!='All': df=df[df.category==category]
+        if service!='All': df=df[df.service_name==service]
+        if search:
+            text=df[['reference','actor','action','message']].fillna('').astype(str).agg(' '.join,axis=1)
+            df=df[text.str.contains(search,case=False,regex=False,na=False)]
+        st.caption(f'{len(df):,} matching audit events')
+        if df.empty: st.info('No matching events.'); return
+        chart=df.groupby('category').size().reset_index(name='Events')
+        fig=px.bar(chart,x='Events',y='category',orientation='h',color_discrete_sequence=['#38BDF8'],labels={'category':'Category'})
+        fig.update_layout(template='plotly_dark',paper_bgcolor='#0B1120',plot_bgcolor='#151F30',height=300)
+        st.plotly_chart(fig,theme=None,width='stretch',key='audit_categories')
+        st.dataframe(df,hide_index=True,width='stretch')
+        st.download_button('Export Filtered Audit History',df.to_csv(index=False),'sentinel_audit.csv','text/csv')
+        st.caption('Read-only combined view of recorded events. Account events have no recorded actor; scenario events are derived from their recorded activation and recovery fields.')
+    st.caption('Local synthetic governance only. Audit history is not tamper-proof and demo operators are not authenticated.')

@@ -1,0 +1,167 @@
+
+/* ==========================================
+   SENTINEL 2.0 - ENTERPRISE DESIGN SYSTEM
+   ========================================== */
+
+:root {
+    --sentinel-background: #0B1120;
+    --sentinel-surface: #151F30;
+    --sentinel-border: #263244;
+    --sentinel-primary: #38BDF8;
+    --sentinel-text: #F1F5F9;
+    --sentinel-muted: #94A3B8;
+}
+
+/* Main application */
+
+.stApp {
+    background-color: var(--sentinel-background);
+}
+
+[data-testid="stMainBlockContainer"] {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1600px;
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background-color: #080F1C;
+    border-right: 1px solid var(--sentinel-border);
+}
+
+.sentinel-brand {
+    padding: 18px 0 10px 0;
+}
+
+.sentinel-brand-title {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: 2px;
+    color: var(--sentinel-text);
+}
+
+.sentinel-brand-subtitle {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: var(--sentinel-muted);
+    margin-top: 6px;
+}
+
+/* Navigation */
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 4px;
+}
+
+[data-testid="stSidebar"] [data-baseweb="radio"] {
+    padding: 8px 12px;
+    border-radius: 7px;
+    transition: background-color 0.15s ease;
+}
+
+[data-testid="stSidebar"] [data-baseweb="radio"]:hover {
+    background-color: #17263B;
+}
+
+[data-testid="stSidebar"]
+[data-baseweb="radio"]:has(input:checked) {
+    background-color: #18354B;
+    border-left: 3px solid #38BDF8;
+}
+
+/* Headings */
+
+h1 {
+    letter-spacing: -0.8px;
+    font-weight: 700 !important;
+}
+
+h2, h3 {
+    letter-spacing: -0.4px;
+    font-weight: 600 !important;
+}
+
+/* Dashboard containers */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-color: var(--sentinel-border);
+    border-radius: 12px;
+}
+
+/* Native metrics */
+
+[data-testid="stMetric"] {
+    background-color: var(--sentinel-surface);
+    border: 1px solid var(--sentinel-border);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--sentinel-muted);
+}
+
+/* Tabs */
+
+[data-baseweb="tab-list"] {
+    gap: 18px;
+    border-bottom: 1px solid var(--sentinel-border);
+}
+
+[data-baseweb="tab"] {
+    font-weight: 500;
+    padding: 10px 3px;
+}
+
+/* Buttons */
+
+.stButton > button,
+.stDownloadButton > button {
+    border-radius: 7px;
+    font-weight: 500;
+    transition: border-color 0.15s ease;
+}
+
+.stButton > button:hover {
+    border-color: var(--sentinel-primary);
+}
+
+/* Data tables */
+
+[data-testid="stDataFrame"] {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Dividers */
+
+hr {
+    border-color: var(--sentinel-border);
+}
+
+/* Sidebar footer */
+
+.sentinel-environment {
+    background: #111B2B;
+    border: 1px solid #263244;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 8px;
+}
+
+.sentinel-environment-title {
+    color: #38BDF8;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.sentinel-environment-text {
+    color: #94A3B8;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 5px;
+}
