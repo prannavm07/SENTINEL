@@ -1,6 +1,6 @@
 
 # 🛡️ SENTINEL 2.0
-
+[![Live Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sentinel-control-centre.streamlit.app)
 ### Enterprise AI & Automation Operations Control Centre
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
